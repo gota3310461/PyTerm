@@ -1,6 +1,7 @@
 import os 
 import subprocess
 import sys
+import shutil 
 
 # pyterm version
 VERSION = "0.1.0 Alpha"
@@ -32,6 +33,7 @@ def main ():
                 print("  rm    - Removes a file")
                 print("  ls    - Lists files and directories")
                 print("  cat   - Displays the contents of a file like an .txt file")
+                print("  cpy   - Copies a file")
                 print("  exit  - Exit PyTerm")
                 # clear command
             elif command == "clear":
@@ -103,7 +105,7 @@ def main ():
             elif command == "ls":
                 for item in os.listdir():
                     print(item)
-
+                # cat command (kitteh)
             elif command.startswith("cat "):
                 file_name = command[4:].strip('"')
 
@@ -118,6 +120,27 @@ def main ():
                     print("That is a directory, use ls instead.")
                 except UnicodeDecodeError:
                     print("Could not read this file as text.")
+                # cpy command
+            elif command.startswith("cpy "):
+                files = command[4:].split(maxsplit=1)
+
+                if len(files) != 2:
+                    print("Usage: cpy <source> <destination>")
+                    continue
+
+                source, destination = files
+
+                try:
+                    shutil.copy(source, destination)
+                    print("File copied.")
+                except FileNotFoundError:
+                    print("Source file wasnt found.")
+                except PermissionError:
+                    print("Access denied.")
+                except shutil.SameFileError:
+                    print("Source and destination are the same file.")
+                except IsADirectoryError:
+                    print("Invalid directory.")
                         
                 # this is when you run a commmand that doesnt exist
             else:

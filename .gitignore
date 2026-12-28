@@ -4,3 +4,7 @@ __pycache__/
 
 # enviroment files 
 .env
+
+# test files 
+hello.txt
+hello_copy.txt
