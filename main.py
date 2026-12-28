@@ -24,6 +24,7 @@ def main ():
                 print("  help  - Show commands")
                 print("  clear - Clears terminal")
                 print("  pwd   - Prints current directory")
+                print("  cd    - Change current directory")
                 print("  exit  - Exit PyTerm")
 
             elif command == "clear":
