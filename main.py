@@ -25,6 +25,7 @@ def main ():
                 print("  clear - Clears terminal")
                 print("  pwd   - Prints current directory")
                 print("  cd    - Change current directory")
+                print("  mkdir - Creates a directory")
                 print("  exit  - Exit PyTerm")
 
             elif command == "clear":
@@ -40,9 +41,20 @@ def main ():
                 except FileNotFoundError:
                     print("Directory wasnt found.")
                 except NotADirectoryError:
-                    print("That is not a directory, use mkdir (remove this text when mkdir command is made) to make that directory.")
+                    print("That is not a directory, use mkdir to make that directory.")
                 except PermissionError:
                     print("Access denied.")
+
+            elif command.startswith("mkdir"):
+                folder = command[6:].strip('"')
+
+                try:
+                    os.mkdir(folder)
+                    print("Directory created.")
+                except FileExistsError:
+                    print("That directory already exists.")
+                except PermissionError:
+                    print("Permission denied.")
 
             else:
                 print(f"Unknown command: {command}")
