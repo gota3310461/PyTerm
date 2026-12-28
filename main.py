@@ -29,6 +29,7 @@ def main ():
                 print("  rmdir - Removes an empty directory")
                 print("  touch - Creates an empty file")
                 print("  rm    - Removes a file")
+                print("  ls    - Lists files and directories")
                 print("  exit  - Exit PyTerm")
 
             elif command == "clear":
@@ -96,6 +97,11 @@ def main ():
                     print("Access denied.")
                 except IsADirectoryError:
                     print("That is a directory, use rmdir instead.")
+
+            elif command == "ls":
+                for item in os.listdir():
+                    print(item)
+
             else:
                 print(f"Unknown command: {command}")
 
