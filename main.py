@@ -27,6 +27,7 @@ def main ():
                 print("  cd    - Change current directory")
                 print("  mkdir - Creates a directory")
                 print("  rmdir - Removes an empty directory")
+                print("  touch - Creates an empty file")
                 print("  exit  - Exit PyTerm")
 
             elif command == "clear":
@@ -67,6 +68,21 @@ def main ():
                     print("Directory wasnt found.")
                 except OSError:
                     print("Directory is not empty or cant be removed.")
+            
+            elif command.startswith("touch "):
+                file_name = command[6:].strip('"')
+
+                try:
+                    with open(file_name, "x") as file:
+                        pass
+                    print("File created.")
+                except FileExistsError:
+                    print("That file already exists.")
+                except PermissionError:
+                    print("Access denied.")
+                except FileNotFoundError:
+                    print("Directory wasnt found.")
+
             else:
                 print(f"Unknown command: {command}")
 

@@ -1,4 +1,13 @@
+# some python cache
 __pycache__/
 *.pyc
+
+# enviroment files 
 .env
-test
+
+# terminal testing files
+test.py
+*.cpp
+*.cs
+*.mp4
+test/
