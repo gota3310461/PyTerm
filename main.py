@@ -37,6 +37,7 @@ def main():
                 print("  ls    - Lists files and directories")
                 print("  cat   - Displays the contents of a file like an .txt file")
                 print("  cpy   - Copies a file")
+                print("  ren   - Renames a file")
                 print("  exit  - Exit PyTerm")
 
             # clear command
@@ -160,6 +161,27 @@ def main():
                     print("Access denied.")
                 except shutil.SameFileError:
                     print("Source and destination are the same file.")
+                except IsADirectoryError:
+                    print("Invalid directory.")
+                    # ren command
+            elif command.startswith("ren "):
+                files = command[4:].split(maxsplit=1)
+
+                if len(files) != 2:
+                    print("Usage: ren <old_name> <new_name>")
+                    continue
+
+                old_name, new_name = files
+
+                try:
+                    os.rename(old_name, new_name)
+                    print("File renamed.")
+                except FileNotFoundError:
+                    print("File wasnt found.")
+                except FileExistsError:
+                    print("A file with that name already exists.")
+                except PermissionError:
+                    print("Access denied.")
                 except IsADirectoryError:
                     print("Invalid directory.")
 
