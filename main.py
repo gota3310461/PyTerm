@@ -32,6 +32,17 @@ def main ():
             elif command == "pwd":
                 print(os.getcwd())
 
+            elif command.startswith("cd"):
+                path = command[3:].strip('"')
+
+                try: os.chdir(path)
+                except FileNotFoundError:
+                    print("Directory wasnt found.")
+                except NotADirectoryError:
+                    print("That is not a directory, use mkdir (remove this text when mkdir command is made) to make that directory.")
+                except PermissionError:
+                    print("Access denied.")
+
             else:
                 print(f"Unknown command: {command}")
 
