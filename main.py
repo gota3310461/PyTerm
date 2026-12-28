@@ -26,6 +26,7 @@ def main ():
                 print("  pwd   - Prints current directory")
                 print("  cd    - Change current directory")
                 print("  mkdir - Creates a directory")
+                print("  rmdir - Removes an empty directory")
                 print("  exit  - Exit PyTerm")
 
             elif command == "clear":
@@ -56,6 +57,16 @@ def main ():
                 except PermissionError:
                     print("Permission denied.")
 
+            elif command.startswith("rmdir"):
+                folder = command[6:].strip('"')
+
+                try:
+                    os.rmdir(folder)
+                    print("Directory removed.")
+                except FileNotFoundError:
+                    print("Directory wasnt found.")
+                except OSError:
+                    print("Directory is not empty or cant be removed.")
             else:
                 print(f"Unknown command: {command}")
 
