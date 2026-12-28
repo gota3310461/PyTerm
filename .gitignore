@@ -5,9 +5,3 @@ __pycache__/
 # enviroment files 
 .env
 
-# terminal testing files
-test.py
-*.cpp
-*.cs
-*.mp4
-test/

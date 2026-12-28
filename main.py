@@ -28,6 +28,7 @@ def main ():
                 print("  mkdir - Creates a directory")
                 print("  rmdir - Removes an empty directory")
                 print("  touch - Creates an empty file")
+                print("  rm    - Removes a file")
                 print("  exit  - Exit PyTerm")
 
             elif command == "clear":
@@ -83,6 +84,18 @@ def main ():
                 except FileNotFoundError:
                     print("Directory wasnt found.")
 
+            elif command.startswith("rm "):
+                file_name = command[3:].strip('"')
+
+                try:
+                    os.remove(file_name)
+                    print("File removed.")
+                except FileNotFoundError:
+                    print("File wasnt found.")
+                except PermissionError:
+                    print("Access denied.")
+                except IsADirectoryError:
+                    print("That is a directory, use rmdir instead.")
             else:
                 print(f"Unknown command: {command}")
 
