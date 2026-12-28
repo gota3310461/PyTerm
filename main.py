@@ -2,10 +2,11 @@ import os
 import subprocess
 import sys
 
+# pyterm version
 VERSION = "0.1.0 Alpha"
 
 def main ():
-    print(f"PyTerm v{VERSION}")
+    print(f"PyTerm v{VERSION}") # tells the version of pyterm to the user
     print("Type 'help' for a list of available commands")
 
     while True:
@@ -14,11 +15,11 @@ def main ():
 
             if not command:
                 continue
-
+                # exit command
             elif command == "exit":
                 print("See you later!")
                 break
-
+                # help command
             elif command == "help":
                 print("Available commands:")
                 print("  help  - Show commands")
@@ -30,14 +31,15 @@ def main ():
                 print("  touch - Creates an empty file")
                 print("  rm    - Removes a file")
                 print("  ls    - Lists files and directories")
+                print("  cat   - Displays the contents of a file like an .txt file")
                 print("  exit  - Exit PyTerm")
-
+                # clear command
             elif command == "clear":
                 os.system("cls")
-
+            # pwd command
             elif command == "pwd":
                 print(os.getcwd())
-
+                # cd command
             elif command.startswith("cd"):
                 path = command[3:].strip('"')
 
@@ -48,7 +50,7 @@ def main ():
                     print("That is not a directory, use mkdir to make that directory.")
                 except PermissionError:
                     print("Access denied.")
-
+                # mkdir command
             elif command.startswith("mkdir"):
                 folder = command[6:].strip('"')
 
@@ -59,7 +61,7 @@ def main ():
                     print("That directory already exists.")
                 except PermissionError:
                     print("Permission denied.")
-
+                # rmdir command
             elif command.startswith("rmdir"):
                 folder = command[6:].strip('"')
 
@@ -70,7 +72,7 @@ def main ():
                     print("Directory wasnt found.")
                 except OSError:
                     print("Directory is not empty or cant be removed.")
-            
+                # touch command
             elif command.startswith("touch "):
                 file_name = command[6:].strip('"')
 
@@ -84,7 +86,7 @@ def main ():
                     print("Access denied.")
                 except FileNotFoundError:
                     print("Directory wasnt found.")
-
+                # rm command
             elif command.startswith("rm "):
                 file_name = command[3:].strip('"')
 
@@ -97,11 +99,27 @@ def main ():
                     print("Access denied.")
                 except IsADirectoryError:
                     print("That is a directory, use rmdir instead.")
-
+                # ls command
             elif command == "ls":
                 for item in os.listdir():
                     print(item)
 
+            elif command.startswith("cat "):
+                file_name = command[4:].strip('"')
+
+                try:
+                    with open(file_name, "r", encoding="utf-8") as file:
+                        print(file.read())
+                except FileNotFoundError:
+                    print("File wasnt found.")
+                except PermissionError:
+                    print("Access denied.")
+                except IsADirectoryError:
+                    print("That is a directory, use ls instead.")
+                except UnicodeDecodeError:
+                    print("Could not read this file as text.")
+                        
+                # this is when you run a commmand that doesnt exist
             else:
                 print(f"Unknown command: {command}")
 
