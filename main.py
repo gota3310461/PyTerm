@@ -38,6 +38,7 @@ def main():
                 print("  cat   - Displays the contents of a file like an .txt file")
                 print("  cpy   - Copies a file")
                 print("  ren   - Renames a file")
+                print("  mv    - Moves a file and directories")
                 print("  exit  - Exit PyTerm")
 
             # clear command
@@ -51,6 +52,10 @@ def main():
             # cd command
             elif command.startswith("cd"):
                 path = command[3:].strip('"')
+
+                if not path:
+                    print(os.getcwd())
+                    continue
 
                 try:
                     os.chdir(path)
@@ -184,6 +189,36 @@ def main():
                     print("Access denied.")
                 except IsADirectoryError:
                     print("Invalid directory.")
+                # mv command
+            elif command.startswith("mv "):
+                files = command[3:].split(maxsplit=1)
+
+                if len(files) != 2:
+                    print("Usage: mv <source> <destination>")
+                    continue
+
+                source, destination = files 
+
+                if os.path.abspath(source) == os.path.abspath(destination):
+                    print("Source and destination are the same.")
+                    continue
+                
+                try: 
+                    shutil.move(source, destination)
+                    print("File moved.")
+                except FileNotFoundError:
+                    print("File wasnt found.")
+                except PermissionError:
+                    print("Access denied.")
+                except shutil.Error as error:
+                    print(f"Could not move: {error}")
+
+                    # easter egg section 
+
+            elif command == "what":
+                print("wait what happened")
+                input("tell: ")
+                print("oh well idk bout that one")
 
             # this is when you run a commmand that doesnt exist
             else:
