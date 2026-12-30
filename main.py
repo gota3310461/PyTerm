@@ -39,6 +39,7 @@ def main():
                 print("  cpy   - Copies a file")
                 print("  ren   - Renames a file")
                 print("  mv    - Moves a file and directories")
+                print("  what  - Useless pyterm support cuz they know nothing")
                 print("  exit  - Exit PyTerm")
 
             # clear command
@@ -202,7 +203,7 @@ def main():
                 if os.path.abspath(source) == os.path.abspath(destination):
                     print("Source and destination are the same.")
                     continue
-                
+
                 try: 
                     shutil.move(source, destination)
                     print("File moved.")
