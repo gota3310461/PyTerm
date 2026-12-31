@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import shutil
+import shlex
 
 # pyterm version
 VERSION = "0.1.0 Alpha"
@@ -171,7 +172,7 @@ def main():
                     print("Invalid directory.")
                     # ren command
             elif command.startswith("ren "):
-                files = command[4:].split(maxsplit=1)
+                files = shlex.split(command[4:])
 
                 if len(files) != 2:
                     print("Usage: ren <old_name> <new_name>")
